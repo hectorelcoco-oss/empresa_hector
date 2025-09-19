@@ -12,25 +12,12 @@
     
 <h1>Lista de Clientes</h1>
 
-
 <?php
-
-$db_host = "localhost"; //conexion a la base de datos
-$db_user =  "root"; //usuario de la base de datos
-$db_pass = ""; //contraseña de la base de datos 
-$db_name = "empresa_db"; //nombre de la base de datos
+$conexion = new mysqli("localhost", "root", "", "empresa_db");
+require_once("mis_funciones.php");
+require_once("mis_arreglos.php");
 
 
-// variable para la conexion a la base de datos
-$conexion = new mysqli ($db_host, $db_user, $db_pass, $db_name);
-
-// verificar la conexion
-if ($conexion->connect_error) {
-    die("<div class = 'error-message'>error de coneccion: " . $conexion->connect_error . "</div>");
-}
-
-// establecer el conjunto de caracteres a utf8
-$conexion->set_charset("utf8");
 // preparar consulta SQL
 $sql = "SELECT nombre, apellido, empresa, domicilio, ciudad, pais, telefono, email FROM clientes";
 $resultado = $conexion->query($sql);
@@ -38,18 +25,12 @@ $resultado = $conexion->query($sql);
 if ($resultado->num_rows > 0) {
     echo "<table>";
      //cabecera de la tabla
-        echo "<thead>";
-            "<tr>
-                <th>Nombre</th>
-                <th>Apellido</th>
-                <th>Empresa</th>
-                <th>Domicilio</th>
-                <th>Ciudad</th>
-                <th>Pais</th>
-                <th>Telefono</th>
-                <th>Email</th>
-            </tr>";
-            "</thead>";
+     echo "<thead><tr>";
+        foreach ($arr_basedatos as $columna) {
+            echo "<th>" . htmlspecialchars($columna) . "</th>";
+        }
+        echo "</tr></thead>";
+        
     // cuerpo de la tabla
     echo "<tbody>";
     while($fila = $resultado->fetch_assoc()) {
